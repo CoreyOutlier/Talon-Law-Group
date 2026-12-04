@@ -13,7 +13,7 @@ import { Live, Magnetic } from "@/components/Motion";
    him fully in frame and the words follow underneath. Nothing sits on him
    at any width. The nav sits transparent over this frame. */
 
-const HERO_PHOTO = "/media/photos/couch-wide-serious.jpg";
+const HERO_PHOTO = "/media/photos/standing-arms-crossed.jpg";
 const LINES = ["We make them", "pay for it."];
 
 export function Hero() {
@@ -38,8 +38,8 @@ export function Hero() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={HERO_PHOTO}
-              alt="Shaheen Wallace, Esq., in the firm's Pittsburgh office"
-              className="h-full w-full object-cover object-[50%_42%] lg:object-[45%_50%]"
+              alt="Shaheen Wallace, Esq., standing with arms crossed against a dark panelled wall"
+              className="h-full w-full object-cover object-[50%_20%] lg:object-[22%_30%]"
               decoding="async"
               fetchPriority="high"
             />
@@ -54,7 +54,7 @@ export function Hero() {
       </div>
 
       {/* words */}
-      <div ref={copy} className="shell relative flex flex-col justify-start pb-12 pt-8 will-change-transform lg:h-full lg:max-w-none lg:pb-[max(3rem,7vh)] lg:pt-[7.5rem]">
+      <div ref={copy} className="shell relative flex flex-col justify-start pb-12 pt-8 will-change-transform lg:h-full lg:max-w-none lg:justify-center lg:pb-0 lg:pt-[92px]">
         <div className="lg:w-[60%] xl:w-[56%]">
           <p className="hero-meta mb-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-paper/80 text-pretty md:text-[1.1875rem]">
             {brand.oneMessage}

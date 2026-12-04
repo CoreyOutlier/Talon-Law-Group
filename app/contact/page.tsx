@@ -12,10 +12,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHeader
-        lines={["Tell us what", "happened."]}
-        photo="/media/photos/couch-glasses-laugh.jpg"
-      />
+      <PageHeader compact lines={["Tell us what happened.", <span key="a" className="text-accent">We are here to make it right for you.</span>]} />
 
       <section className="shell grid gap-14 pb-24 md:pb-36 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7 lg:order-2">

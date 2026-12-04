@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 import { Figure } from "@/components/Figure";
 import { LineReveal, Reveal } from "@/components/Motion";
 
-/* Insurance companies are not your friend. His words, Nov 13, 2026. The
-   photograph beside it is the point: he answers his own phone. */
+/* Insurance companies are not your friend. His words, Nov 13, 2026; the
+   photograph from his November 2026 shoot. */
 
 export function Promise() {
   return (
@@ -17,7 +17,7 @@ export function Promise() {
           <div className="lg:sticky lg:top-28">
             <Reveal>
               <div className="relative">
-                <Figure src="/media/photos/coffee-espresso.jpg" alt="Shaheen Wallace on the phone" ratio="4 / 5" wipe="x" parallax={5} imgClassName="object-[50%_30%]" />
+                <Figure src="/media/photos/standing-desk.jpg" alt="Shaheen Wallace, Esq., standing behind a dark desk, hands on the table" ratio="4 / 5" wipe="x" parallax={5} imgClassName="object-[50%_35%]" />
               </div>
             </Reveal>
           </div>

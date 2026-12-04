@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { RecordStack } from "@/components/sections/Proof";
 import { CTA } from "@/components/sections/CTA";
-import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Case Results",
@@ -13,11 +12,7 @@ export const metadata: Metadata = {
 export default function Results() {
   return (
     <>
-      <PageHeader
-        lines={["No talk.", "Just results."]}
-        lede="We publish figures we can stand behind. Every recovery below is a real matter with a real file. Prior results never guarantee a future outcome — but they do tell you what a firm is willing to put its name on."
-        photo={env.corridor}
-      />
+      <PageHeader lines={["Recent results."]} />
       <RecordStack />
       <CTA />
     </>

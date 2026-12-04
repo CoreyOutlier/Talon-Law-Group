@@ -23,11 +23,8 @@ export default function FAQ() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageHeader
-        lines={["Your questions,", "answered."]}
-        lede="Every answer here is Shaheen's, in under half a minute. They are general information for people deciding whether to call, not advice about your case. For that, the number is at the bottom of the page and he picks up."
-      />
-      <Answers dark={false} heading={["Every question", "we get asked."]} openTranscripts />
+      <PageHeader lines={["Your questions,", "answered."]} />
+      <Answers dark={false} heading={null} openTranscripts />
       <CTA />
     </>
   );

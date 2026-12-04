@@ -19,7 +19,9 @@ export default function About() {
         eyebrow="Founder & trial attorney"
         lines={["Shaheen", <em key="e" className="not-italic text-accent">Wallace,</em>, "Esq."]}
         lede={attorney.lede}
-        photo={attorney.portrait}
+        photo="/media/photos/headshot-smiling.webp"
+        photoAlt="Shaheen Wallace, Esq., smiling, in a navy suit against a dark wall"
+        photoClassName="object-[51%_50%]"
       />
 
       <Ticker />

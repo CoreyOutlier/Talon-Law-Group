@@ -12,7 +12,7 @@ import { LineReveal, Reveal } from "@/components/Motion";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
-export function Answers({ limit, dark = true, heading = ["Your questions,", "answered."], openTranscripts = false }: { limit?: number; dark?: boolean; heading?: string[]; openTranscripts?: boolean }) {
+export function Answers({ limit, dark = true, heading = ["Your questions,", "answered."], openTranscripts = false }: { limit?: number; dark?: boolean; heading?: string[] | null; openTranscripts?: boolean }) {
   const clips = limit ? faqClips.slice(0, limit) : faqClips;
   const [playing, setPlaying] = useState<string | null>(null);
   const videos = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -28,11 +28,13 @@ export function Answers({ limit, dark = true, heading = ["Your questions,", "ans
   if (clips.length === 0) return null;
 
   return (
-    <section className={`${dark ? "dark" : ""} relative border-y border-line`}>
-      <div className="shell py-24 md:py-32">
-        <div className="mb-14">
-          <LineReveal as="h2" className="display max-w-[16ch] text-[clamp(2rem,4.6vw,3.75rem)]" lines={heading} />
-        </div>
+    <section className={`${dark ? "dark" : ""} relative ${heading ? "border-y border-line" : "border-b border-line"}`}>
+      <div className={`shell ${heading ? "py-24 md:py-32" : "pb-24 md:pb-32"}`}>
+        {heading && (
+          <div className="mb-14">
+            <LineReveal as="h2" className="display max-w-[16ch] text-[clamp(2rem,4.6vw,3.75rem)]" lines={heading} />
+          </div>
+        )}
 
         <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
           {clips.map((c, i) => {
