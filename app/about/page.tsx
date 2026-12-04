@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { admissions, attorney, brand, markets } from "@/lib/site";
 import { Figure } from "@/components/Figure";
-import { PageHeader } from "@/components/PageHeader";
+import { AboutHero } from "@/components/AboutHero";
 import { Reveal } from "@/components/Motion";
 import { CTA } from "@/components/sections/CTA";
 import { Ticker } from "@/components/sections/Ticker";
@@ -20,14 +20,7 @@ const federal = admissions.filter((a) => a.meta === "Federal");
 export default function About() {
   return (
     <>
-      <PageHeader
-        eyebrow="Founder & trial attorney"
-        lines={["Shaheen", <em key="e" className="not-italic text-accent">Wallace,</em>, "Esq."]}
-        lede={attorney.lede}
-        photo="/media/photos/headshot-smiling.webp"
-        photoAlt="Shaheen Wallace, Esq., smiling, in a navy suit against a dark wall"
-        photoClassName="object-[51%_50%]"
-      />
+      <AboutHero />
 
       <Ticker />
 
