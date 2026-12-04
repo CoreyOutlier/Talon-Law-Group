@@ -55,7 +55,7 @@ export function Hero() {
       </div>
 
       {/* words */}
-      <div ref={copy} className="shell relative flex flex-col justify-start pb-12 pt-8 will-change-transform lg:h-full lg:max-w-none lg:justify-center lg:pb-0 lg:pt-[92px]">
+      <div ref={copy} className="shell relative flex flex-col justify-start pb-12 pt-8 will-change-transform lg:h-full lg:justify-center lg:pb-0 lg:pt-[92px]">
         <div className="lg:w-[60%] xl:w-[56%]">
           <p className="hero-meta mb-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-paper/80 text-pretty md:text-[1.1875rem]">
             {brand.oneMessage}

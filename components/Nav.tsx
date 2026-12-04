@@ -15,7 +15,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLSpanElement>(null);
   const pathname = usePathname();
-  const dark = pathname === "/" && !scrolled && !open;
+  /* pages that open on a dark photograph get the transparent nav */
+  const dark = (pathname === "/" || pathname === "/about") && !scrolled && !open;
 
   useEffect(() => {
     let raf = 0;
@@ -49,10 +50,10 @@ export function Nav() {
             <Wordmark className="h-11 w-auto md:h-14" onDark={dark} />
           </Link>
 
-          <nav className="hidden items-center gap-9 lg:flex">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-9">
             {nav.map((item) => (
               <Link key={item.href} href={item.href}
-                className={`link-draw font-display text-[12px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                className={`link-draw whitespace-nowrap font-display text-[12px] font-medium uppercase tracking-[0.16em] transition-colors ${
                   pathname.startsWith(item.href) ? active : link}`}>
                 {item.label}
               </Link>
@@ -60,10 +61,10 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <a href={`tel:${site.phoneRaw}`} className={`hidden items-center gap-2.5 font-display text-[12px] font-medium tracking-[0.12em] transition-colors md:inline-flex ${dark ? "text-paper/80 hover:text-paper" : "text-ink/70 hover:text-wine"}`}>
+            <a href={`tel:${site.phoneRaw}`} className={`hidden items-center gap-2.5 font-display text-[12px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors md:inline-flex lg:hidden xl:inline-flex ${dark ? "text-paper/80 hover:text-paper" : "text-ink/70 hover:text-wine"}`}>
               <Live onDark={dark} />{site.phone}
             </a>
-            <Link href="/contact" className="btn btn-wine hidden !h-11 !px-6 sm:inline-flex">Start your case</Link>
+            <Link href="/contact" className="btn btn-wine hidden !h-11 !px-6 whitespace-nowrap sm:inline-flex lg:hidden xl:inline-flex">Start your case</Link>
             <button onClick={() => setOpen((v) => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
               className="relative grid h-11 w-11 place-items-center lg:hidden">
               <span className="flex flex-col gap-[5px]">
