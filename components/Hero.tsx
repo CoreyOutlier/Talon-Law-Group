@@ -13,7 +13,8 @@ import { Live, Magnetic } from "@/components/Motion";
    him fully in frame and the words follow underneath. Nothing sits on him
    at any width. The nav sits transparent over this frame. */
 
-const HERO_PHOTO = "/media/photos/standing-arms-crossed.jpg";
+/* A 3x AI upscale of the 798px web export Shaheen sent (Dec 2026); face checked against the original. Replace with the photographer's full-resolution file when it arrives. */
+const HERO_PHOTO = "/media/photos/standing-arms-crossed-2x.jpg";
 const LINES = ["We make them", "pay for it."];
 
 export function Hero() {

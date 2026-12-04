@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { admissions, attorney, brand, markets, site } from "@/lib/site";
+import Link from "next/link";
+import { admissions, attorney, brand, markets } from "@/lib/site";
 import { Figure } from "@/components/Figure";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Motion";
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
   description:
     "Shaheen Z. Wallace is the founder of Talon Law Group, a Pittsburgh trial practice serving injured people across Pennsylvania, New York and Georgia.",
 };
+
+const education = attorney.credentials.filter((c) => !c.label.startsWith("Admitted"));
+const stateBars = admissions.filter((a) => a.meta !== "Federal");
+const federal = admissions.filter((a) => a.meta === "Federal");
 
 export default function About() {
   return (
@@ -32,71 +37,67 @@ export default function About() {
         </div>
       </section>
 
-      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <Reveal>
-            <div className="lg:sticky lg:top-28">
-              <Figure
-                src="/media/photos/brick-chair-pen.jpg"
-                alt={`${attorney.name}, ${attorney.suffix}`}
-                ratio="4 / 5"
-              />
-              <div className="mt-8 border-t border-line pt-6">
-                <p className="eyebrow mb-4">Admissions</p>
-                <ul className="space-y-3 text-[13px] leading-snug text-fg/75">
-                  {admissions.map((a) => (
-                    <li key={a.court}>
-                      {a.court}
-                      <span className="mt-0.5 block text-[11px] text-fg-3">{a.meta}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="eyebrow mb-3 mt-7">Practicing in</p>
-                <ul className="space-y-1 text-[14px] text-fg/75">
-                  {markets.map((m) => <li key={m.slug}>{m.city}, {m.state}</li>)}
-                </ul>
-              </div>
-            </div>
+      {/* Credentials: three labelled columns, nothing floating */}
+      <section className="shell py-20 md:py-28">
+        <Reveal><h2 className="display text-[clamp(2rem,4vw,3.25rem)]">Credentials.</h2></Reveal>
+        <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+          <Reveal className="bg-ground p-8 md:p-10">
+            <p className="eyebrow mb-6">Education</p>
+            <ul className="space-y-5">
+              {education.map((c) => (
+                <li key={c.label}>
+                  <p className="text-[16px] leading-snug text-fg">{c.label}</p>
+                  <p className="mt-1 text-[13px] text-fg-3">{c.meta}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08} className="bg-ground p-8 md:p-10">
+            <p className="eyebrow mb-6">Admitted to practice</p>
+            <ul className="space-y-2 text-[16px] leading-snug text-fg">
+              {stateBars.map((a) => <li key={a.court}>{a.court}</li>)}
+            </ul>
+            <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[14px] leading-snug text-fg-2">
+              {federal.map((a) => <li key={a.court}>{a.court}</li>)}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.16} className="bg-ground p-8 md:p-10">
+            <p className="eyebrow mb-6">Practicing in</p>
+            <ul className="space-y-3">
+              {markets.map((m) => (
+                <li key={m.slug}>
+                  <Link href={`/locations/${m.slug}`} className="link-draw text-[16px] text-fg hover:text-accent">{m.city}, {m.state}</Link>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
+      </section>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <Reveal delay={0.3}>
-            <div>
-              <p className="eyebrow mb-8">Credentials</p>
-              <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                {attorney.credentials.map((c) => (
-                  <li key={c.label} className="border-l border-line pl-5">
-                    <p className="text-[15px] leading-snug text-fg/90">{c.label}</p>
-                    <p className="mt-1 text-[12px] text-fg-3">{c.meta}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* Off the clock: the photograph and the three notes side by side, centred on each other */}
+      <section className="border-y border-line bg-ground-2">
+        <div className="shell grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <Figure src="/media/photos/brick-chair-pen.jpg" alt={`${attorney.name}, ${attorney.suffix}, seated in a leather chair`} ratio="4 / 5" />
           </Reveal>
-
-          <Reveal delay={0.4}>
-            <div className="mt-14 border-t border-line pt-10">
-              <p className="eyebrow mb-8">Off the clock</p>
-              <ul className="divide-y divide-line border-y border-line">
-                {attorney.human.map((h) => (
-                  <li key={h.title} className="grid gap-3 py-6 md:grid-cols-12 md:gap-8">
-                    <p className="display text-[1.0625rem] leading-tight md:col-span-3">{h.title}</p>
-                    <p className="text-[15px] leading-relaxed text-fg/70 md:col-span-9">{h.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.45}>
-            <div className="mt-14 border-t border-line pt-10">
-              <p className="eyebrow mb-5">The firm's motto</p>
-              <p className="display text-[clamp(1.5rem,3vw,2.5rem)]">{brand.motto.latin}</p>
-              <p className="h2-soft mt-3 text-[clamp(1.125rem,1.8vw,1.375rem)] text-fg/70">{brand.motto.english}</p>
-            </div>
-          </Reveal>
+          <div className="lg:col-span-7">
+            <Reveal><h2 className="display text-[clamp(2rem,4vw,3.25rem)]">Off the clock.</h2></Reveal>
+            <ul className="mt-10 divide-y divide-line border-y border-line">
+              {attorney.human.map((h, i) => (
+                <Reveal as="li" key={h.title} delay={0.06 * i} className="grid gap-3 py-7 md:grid-cols-12 md:gap-8">
+                  <p className="display text-[1.125rem] leading-tight md:col-span-3">{h.title}</p>
+                  <p className="text-[15px] leading-relaxed text-fg-2 md:col-span-9">{h.body}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
+      </section>
+
+      {/* The motto, once, centred */}
+      <section className="shell py-20 text-center md:py-28">
+        <Reveal><p className="display text-[clamp(2rem,4.4vw,3.75rem)]">{brand.motto.latin}</p></Reveal>
+        <Reveal delay={0.1}><p className="h2-soft mt-4 text-[clamp(1.125rem,1.8vw,1.5rem)] text-fg-2">{brand.motto.english}</p></Reveal>
       </section>
 
       <CTA />
