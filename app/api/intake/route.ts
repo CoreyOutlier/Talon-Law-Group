@@ -3,12 +3,14 @@ import { NextResponse } from "next/server";
 /* ---------------------------------------------------------------------------
  * Intake endpoint.
  *
- * Set ONE of these in your environment and leads route automatically:
- *   INTAKE_WEBHOOK_URL  — any endpoint (Zapier, Make, your CRM, Slack)
- *   INTAKE_EMAIL_TO     — used by the Resend branch below if RESEND_API_KEY set
+ * Leads route to the first destination that is configured:
+ *   INTAKE_WEBHOOK_URL                  any endpoint (Zapier, Make, a CRM)
+ *   RESEND_API_KEY + INTAKE_EMAIL_TO    email through Resend
+ *     INTAKE_EMAIL_FROM                 sender, on a domain verified in Resend
  *
- * With neither set the submission is logged and still returns 200 so the
- * front end never dead-ends on a prospective client. Wire one before launch.
+ * With no destination set, the endpoint returns 503 so the form shows the
+ * "please call" message instead of telling a prospect we received a lead
+ * that went nowhere.
  * ------------------------------------------------------------------------- */
 
 export const runtime = "nodejs";
@@ -56,6 +58,45 @@ export async function POST(req: Request) {
     }
   }
 
-  console.warn("[intake] No INTAKE_WEBHOOK_URL configured. Lead logged only:", record);
-  return NextResponse.json({ ok: true, warning: "no_destination_configured" });
+  const resendKey = process.env.RESEND_API_KEY;
+  const emailTo = process.env.INTAKE_EMAIL_TO;
+  const emailFrom = process.env.INTAKE_EMAIL_FROM;
+  if (resendKey && emailTo && emailFrom) {
+    const labels: [string, string][] = [
+      ["Name", "name"],
+      ["Phone", "phone"],
+      ["Email", "email"],
+      ["What happened", "incident"],
+      ["When", "when"],
+      ["Anyone hurt", "injured"],
+      ["Seen a doctor", "treated"],
+      ["Has a lawyer", "represented"],
+      ["Anything we should know", "detail"],
+    ];
+    const lines = labels.map(([label, key]) => `${label}: ${(body[key] ?? "").toString().trim() || "-"}`);
+    lines.push("", `Received: ${record.receivedAt}`, `Page: ${record.referer || "-"}`);
+    const replyTo = body.email?.trim();
+
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: emailFrom,
+          to: emailTo.split(",").map((a) => a.trim()).filter(Boolean),
+          subject: `New case inquiry: ${body.name.trim()}`,
+          text: lines.join("\n"),
+          ...(replyTo ? { reply_to: replyTo } : {}),
+        }),
+      });
+      if (!res.ok) throw new Error(`resend ${res.status}`);
+      return NextResponse.json({ ok: true });
+    } catch (err) {
+      console.error("[intake] email failed", err, record);
+      return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
+    }
+  }
+
+  console.error("[intake] No destination configured. Lead not delivered:", record);
+  return NextResponse.json({ ok: false, error: "no_destination_configured" }, { status: 503 });
 }

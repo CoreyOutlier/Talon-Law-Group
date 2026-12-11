@@ -15,7 +15,7 @@ export const SHOW_DRAFT_PROOF = process.env.NEXT_PUBLIC_SHOW_DRAFT_PROOF === "1"
 export const site = {
   name: "Talon Law Group",
   legalName: "The Law Office of Shaheen Wallace, LLC d/b/a Talon Law Group",
-  domain: "https://www.wallaceinjury.com", // TODO: confirm whether launch is on talonlawgroup.com (Shaheen's mail is there)
+  domain: "https://www.talonlawgroup.com", // launch domain; talonlawgroup.com (root) redirects to www in Vercel
   tagline: "Victory loves preparation.",
   description:
     "Talon Law Group is a trial practice representing seriously injured people in Pennsylvania, New York and Georgia. Trucking crashes, nursing home and hospital negligence, catastrophic injury. Founded by Shaheen Wallace, Esq.",

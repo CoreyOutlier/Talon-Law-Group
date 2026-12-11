@@ -38,8 +38,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: `${site.name} — Pittsburgh Personal Injury Trial Lawyers`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | Personal Injury Trial Lawyers in PA, NY & GA`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   openGraph: {
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.domain,
     siteName: site.name,
-    title: `${site.name} — Pittsburgh Personal Injury Trial Lawyers`,
+    title: `${site.name} | Personal Injury Trial Lawyers in PA, NY & GA`,
     description: site.description,
     images: ["/media/photos/couch-wide-smile.jpg"],
   },
